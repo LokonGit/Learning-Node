@@ -7,6 +7,7 @@ const app = express();
 const PORT = 8080;
 import movieRoutes from './routes/movieRoutes.js';
 import authRoutes from './routes/authRoutes.js';
+import watchlistRoutes from './routes/watchlistRoutes.js';
 
 // Json parsing middleware
 app.use(express.json());
@@ -15,8 +16,9 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use('/api', movieRoutes);
 app.use('/auth', authRoutes);
+app.use('/watchlist', watchlistRoutes);
 
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);
 });
 
